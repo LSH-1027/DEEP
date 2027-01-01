@@ -1,3 +1,11 @@
+@font-face {
+  font-family: "YuyuTeukga";
+  src: url("./fonts/YuyuTeukga-Regular.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
 /* ==========================================================================
    DEEP — Official site (redesign, concept 03 "Blue Hour Subway")
    Palette and mood are sampled from assets/hero-subway.jpg:
@@ -27,9 +35,9 @@
   --accent: #d4b57e;
 
   /* Fonts */
-  --font-serif: "Noto Serif KR", "Nanum Myeongjo", "Apple SD Gothic Neo", serif;
-  --font-sans: "Noto Sans KR", "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
-  --font-mono: "IBM Plex Mono", "Noto Sans KR", "SFMono-Regular", Menlo, Consolas, monospace;
+  --font-serif: "YuyuTeukga", "Apple SD Gothic Neo", "Malgun Gothic", serif;
+  --font-sans: "YuyuTeukga", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --font-mono: "IBM Plex Mono", "SFMono-Regular", Menlo, Consolas, "YuyuTeukga", monospace;
 
   /* Layout */
   --header-h: 72px;

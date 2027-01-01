@@ -1,7 +1,7 @@
 const {spawn}=require('node:child_process');
 const http=require('node:http'),fs=require('node:fs'),path=require('node:path'),os=require('node:os');
 const root=__dirname,port=8765,debug=9256;
-const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css'};
+const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css','.woff2':'font/woff2'};
 const server=http.createServer((req,res)=>{
  const file=path.join(root,decodeURIComponent(req.url.split('?')[0]));
  fs.readFile(file,(err,data)=>{res.writeHead(err?404:200,{'Content-Type':types[path.extname(file)]||'application/octet-stream'});res.end(err?'Not found':data);});
@@ -25,6 +25,8 @@ const delay=ms=>new Promise(r=>setTimeout(r,ms));
  const evaluate=async expression=>{const r=await call('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(r.result?.exceptionDetails)throw Error(JSON.stringify(r.result.exceptionDetails));return r.result?.result?.value;};
  await call('Runtime.enable');
  for(let i=0;i<60;i++){if(await evaluate("!!document.querySelector('#story-canvas canvas') && document.querySelector('#story-help').textContent.includes('1 / 2 / 3')"))break;await delay(250);}
+ const fontLoaded=await evaluate("document.fonts.load('16px YuyuTeukga','은율').then(f=>f.length>0 && f.every(x=>x.status==='loaded'))");
+ if(!fontLoaded)throw Error('YuyuTeukga font did not load');
  if(process.env.STORY_SCREENSHOT){
   const shot=await call('Page.captureScreenshot',{format:'png'});
   fs.writeFileSync(process.env.STORY_SCREENSHOT,Buffer.from(shot.result.data,'base64'));
