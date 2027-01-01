@@ -1,0 +1,39 @@
+/* Atmospheric effects shared by the DEEP pages. */
+.atmosphere { position:fixed; inset:0; z-index:5; pointer-events:none; overflow:hidden; }
+.atmosphere canvas { width:100%; height:100%; opacity:.55; }
+.atmosphere::after { content:""; position:absolute; inset:0; opacity:.11; background:repeating-linear-gradient(0deg,transparent 0px,transparent 3px,rgba(0,0,0,.45) 4px); }
+.deep-intro { position:fixed; inset:0; z-index:100; display:grid; place-items:center; background:#080707; color:#eee3d9; opacity:1; transition:opacity .55s ease,visibility .55s; }
+.deep-intro.is-leaving { opacity:0; visibility:hidden; pointer-events:none; }
+.intro-mark { text-align:center; animation:mark-in 1.65s both; }
+.intro-mark strong { display:block; font:400 clamp(4rem,13vw,10rem)/1 "Times New Roman",serif; letter-spacing:.13em; }
+.intro-mark strong span { color:#b83b32; }
+.intro-mark small { display:block; margin-top:20px; font: .68rem monospace; letter-spacing:.3em; color:#a88678; }
+.intro-line { height:1px; width:min(240px,60vw); background:#44231e; margin:18px auto 0; overflow:hidden; }
+.intro-line::after { content:""; display:block; width:100%; height:100%; background:#c34b3b; transform-origin:left; animation:line-load 1.5s ease both; }
+.intro-skip { position:absolute; right:24px; bottom:24px; border:1px solid #48332d; background:transparent; color:#b5a29a; padding:9px 14px; cursor:pointer; font: .75rem monospace; }
+@keyframes mark-in { 0% { opacity:0; filter:blur(12px); transform:scale(1.06); } 35%,80% { opacity:1; filter:blur(0); transform:scale(1); } 100% { opacity:.8; } }
+@keyframes line-load { from { transform:scaleX(0); } to { transform:scaleX(1); } }
+.motion-reveal { opacity:0; transform:translateY(22px); transition:opacity .75s ease,transform .75s ease; }
+.motion-reveal.in-view { opacity:1; transform:translateY(0); }
+.hero-art { transform:translateY(var(--scene-shift,0px)) scale(1.035); will-change:transform; }
+.hero .hero-content { animation:hero-enter .9s .12s both; }
+@keyframes hero-enter { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:translateY(0); } }
+@media(prefers-reduced-motion:reduce) {
+ .atmosphere,.deep-intro { display:none!important; }
+ .motion-reveal { opacity:1!important; transform:none!important; }
+ .hero-art { transform:none!important; }
+ .hero .hero-content { animation:none!important; }
+ html { scroll-behavior:auto!important; }
+}
+.hero-art { background:#1c1113 url('deep-scene.svg') center right / cover no-repeat; }
+.world-render { position:absolute; inset:0; overflow:hidden; pointer-events:none; }
+.world-render canvas { display:block; width:100%; height:100%; }
+.hero::before { background:linear-gradient(90deg,rgba(10,8,8,.97) 0%,rgba(10,8,8,.84) 25%,rgba(10,8,8,.28) 55%,transparent 80%),linear-gradient(0deg,#0b0909 0%,transparent 24%); }
+.hero-caption { background:rgba(12,8,9,.55); padding:9px 12px; border-left:2px solid #a83a30; }
+.intro .world-render { z-index:-2; opacity:.8; }
+.intro:before { display:none; }
+@media(max-width:760px) {
+ .hero::before { background:linear-gradient(90deg,rgba(10,8,8,.89),rgba(10,8,8,.25)),linear-gradient(0deg,#0b0909,transparent 28%); }
+}
+.intro:has(.world-render):before { display:none; }
+.intro:not(:has(.world-render)):before { display:block; }
