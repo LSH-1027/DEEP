@@ -32,6 +32,7 @@
       navLabel: '주요 메뉴',
       navWorld: '세계관',
       navCharacters: '인물',
+      navStory: '이야기 기록실',
       navDownload: '게임 다운로드',
       langLabel: '언어 선택',
       menuLabel: '메뉴',
@@ -72,6 +73,7 @@
       navLabel: 'Main menu',
       navWorld: 'World',
       navCharacters: 'Characters',
+      navStory: 'Story archive',
       navDownload: 'Download',
       langLabel: 'Select language',
       menuLabel: 'Menu',
@@ -113,6 +115,7 @@
   const langButtons = Array.from(document.querySelectorAll('.lang-btn'));
   const navLinks = Array.from(document.querySelectorAll('.nav-link'));
   const navSections = navLinks
+    .filter((link) => link.getAttribute('href')?.startsWith('#'))
     .map((link) => document.querySelector(link.getAttribute('href')))
     .filter(Boolean);
 

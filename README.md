@@ -1,25 +1,36 @@
-# DEEP 공식 소개 사이트
+# DEEP
 
-비 오는 새벽의 지하철 입구 키아트를 사용하는 정적 GitHub Pages 사이트입니다.
+GitHub Pages용 정적 사이트입니다. 첫 화면은 Three.js로 렌더링하는 지하철 출입구 탐색 장면입니다.
 
-## 구성
+## 탐색
 
-- `index.html` — 세계관, 인물 기록, 다운로드 안내
-- `download.html` — Windows 빌드 상태
-- `styles.css` — 반응형 디자인과 모션 설정
-- `script.js` — 한국어·영어 전환, 메뉴, 스크롤 효과
-- `assets/hero-subway.jpg` — 제공된 키아트
+- 지면을 클릭하거나 탭해 이동합니다.
+- 드래그로 시점을 돌리고 사물을 클릭해 조작합니다.
+- 키보드에서 WASD는 이동, Q는 대상 선택, E는 조작, M은 빗소리 전환, R은 재시작입니다.
+- 보급 상자, 전력 제어함, 비상 무전기, 지하 출입문 순으로 진행할 수 있습니다.
+- 안내도, 가로등, 자판기, 감시 카메라도 조작할 수 있습니다.
+- 소리는 기본적으로 꺼져 있습니다. WebGL을 사용할 수 없으면 키아트가 표시됩니다.
 
-별도 빌드 없이 `index.html`을 열거나 정적 서버로 확인할 수 있습니다.
+## 개발
 
-## 수정
+`npm ci` 이후 `npm run build`로 `scene.bundle.js`를 갱신합니다.
+Pages에는 번들 파일을 포함한 사이트 파일을 함께 올리면 됩니다.
+소개·인물·다운로드 안내는 정적 HTML로 유지됩니다.
+Three.js 라이선스는 `THREE-LICENSE.txt`에 있습니다.
 
-캐릭터 역할과 대사는 제안 초안입니다. 확정 설정에 맞춰 `script.js`의
-`charRole`, `charDesc`, `charQuote` 항목과 `index.html`의 기본 문구를 함께 수정하세요.
-다운로드가 공개되면 `download.html`에 실제 파일 링크를 추가하고
-`script.js`의 상태 문구를 갱신하세요.
+## 이야기 기록실
 
-## 배포
+`story.html`에서 제공된 시즌 1 줄거리를 100개 기록으로 탐색합니다.
+인물을 선택하고 3D 물체를 클릭하거나 Enter로 조사하세요. 드래그로 회전하고
+좌우 방향키로 열린 기록을 이동할 수 있습니다. 경로 선택과 협력 입력은
+물체 또는 안내된 숫자와 키로 조작합니다. 진행 상태는 브라우저에 저장됩니다.
+인물의 생각과 경로 선택은 체험을 위해 덧붙인 내용입니다.
 
-저장소 루트에 이 폴더의 파일과 `assets/`, `.github/`를 올립니다.
-포함된 Pages 워크플로를 사용할 경우 저장소 Settings → Pages의 Source를 GitHub Actions로 설정하세요.
+모델은 여러 기본 형태에 용도별 구조와 세부 요소를 적용한 절차적 모델입니다.
+모든 기록을 수작업으로 조각한 모델은 아닙니다.
+
+소스 수정 후 `npm run build`로 두 웹 번들을 갱신합니다.
+저장소 루트에서 `python website/make-story-data.py`로 기록 데이터를 다시 만들고,
+`website`에서 `npm run export:models`, `npm run export:unity`를 실행하면
+상위 폴더의 `StoryModels`에 GLB와 Unity용 OBJ가 생성됩니다.
+Unity 프로젝트와 모델 파일은 GitHub Pages 배포에 포함할 필요가 없습니다.

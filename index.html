@@ -54,6 +54,7 @@
       <nav class="site-nav" id="site-nav" aria-label="주요 메뉴" data-i18n-aria-label="navLabel">
         <a class="nav-link" href="#world" data-i18n="navWorld">세계관</a>
         <a class="nav-link" href="#characters" data-i18n="navCharacters">인물</a>
+        <a class="nav-link" href="story.html" data-i18n="navStory">이야기 기록실</a>
         <a class="nav-link" href="#download" data-i18n="navDownload">게임 다운로드</a>
       </nav>
 
@@ -76,38 +77,38 @@
          HERO — 비 오는 새벽, 지하철 입구 (03-bluehour-subway.png)
          배경 이미지: assets/hero-subway.jpg (원본은 downloads/deep-concepts에 보존)
          ============================================================ -->
-    <section class="hero" id="hero" aria-labelledby="hero-title">
+    <section class="hero interactive-hero" id="hero" aria-labelledby="hero-title">
       <div class="hero-media" aria-hidden="true">
-        <img src="assets/hero-subway.jpg" alt="" width="1344" height="756" fetchpriority="high" decoding="async">
+        <img src="assets/hero-subway.jpg" alt="" width="1344" height="756" fetchpriority="high">
       </div>
+      <div id="scene-viewport" class="scene-viewport"></div>
       <div class="hero-scrim" aria-hidden="true"></div>
-      <div class="hero-grain" aria-hidden="true"></div>
-
-      <div class="hero-content">
-        <p class="hero-kicker hero-anim" style="--i:0">
-          <span class="kicker-tick" aria-hidden="true"></span>
-          <span>SURVIVAL HORROR / GAME PROJECT</span>
-        </p>
-        <h1 class="hero-title hero-anim" id="hero-title" style="--i:1">DEEP</h1>
-        <p class="hero-copy hero-anim" style="--i:2" data-i18n="heroCopy">붕괴된 세상, 살아남기 위한 세&nbsp;사람의&nbsp;이야기.</p>
-        <div class="hero-actions hero-anim" style="--i:3">
-          <a class="btn btn-solid" href="#download">
-            <span data-i18n="heroCtaPrimary">게임 다운로드</span>
-            <span class="btn-icon" aria-hidden="true">↓</span>
-          </a>
-          <a class="btn btn-ghost" href="#world">
-            <span data-i18n="heroCtaSecondary">세계관 살펴보기</span>
-            <span class="btn-icon" aria-hidden="true">→</span>
-          </a>
+      <div class="scene-hud" aria-live="off">
+        <div class="scene-heading">
+          <p class="hero-kicker"><span class="kicker-tick"></span> DEEP / FIELD EXPERIMENT</p>
+          <h1 class="hero-title" id="hero-title">DEEP</h1>
+          <p class="scene-subtitle" data-scene-i18n="subtitle">04번 역 · 북쪽 출입구</p>
         </div>
+        <div class="scene-objective">
+          <p class="scene-label"><span class="scene-dot"></span> <span data-scene-i18n="objective">현재 목표</span></p>
+          <p data-scene-objective></p>
+          <p class="scene-status" data-scene-status>04 / OFFLINE</p>
+        </div>
+        <div class="scene-markers" aria-hidden="true"></div>
+        <div class="scene-bottom">
+          <div class="scene-message" role="status" aria-live="polite" data-scene-message></div>
+          <div class="scene-help">
+            <span data-scene-i18n="look">드래그 시점</span><i>·</i>
+            <span data-scene-i18n="move">지면 클릭 이동</span><i>·</i>
+            <span data-scene-i18n="use">사물 클릭 조작</span>
+            <span class="desktop-help" data-scene-i18n="keys">WASD 이동 · Q 대상 · E 조작 · M 소리 · R 재시작</span>
+          </div>
+          <p class="scene-focus" data-scene-focus></p>
+        </div>
+        <span class="scene-coords" data-scene-coords></span>
       </div>
-
-      <div class="hero-foot">
-        <span class="mono hero-fig">FIG. 01 — THE FALLEN CITY</span>
-        <a class="mono hero-scroll" href="#world" aria-label="아래로 스크롤" data-i18n-aria-label="scrollLabel">
-          <span>SCROLL</span>
-          <span class="scroll-line" aria-hidden="true"></span>
-        </a>
+      <div class="scene-fallback">
+        <h1>DEEP</h1><p data-scene-i18n="fallback">3D 장면을 표시할 수 없습니다. 아래에서 세계관을 살펴보세요.</p>
       </div>
     </section>
 
@@ -267,5 +268,6 @@
   </footer>
 
   <script src="script.js" defer></script>
+  <script src="scene.bundle.js" defer></script>
 </body>
 </html>
