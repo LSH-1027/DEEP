@@ -18,21 +18,12 @@
      ------------------------------------------------------------------------ */
   const translations = {
     ko: {
-      backHome: "메인으로 돌아가기",
-      charRole1: '관찰 / 상황 판단',
-      charQuote1: '“잠깐. 저쪽은 아까랑 달라.”',
-      charRole2: '협력 / 팀 조율',
-      charQuote2: '“같이 가자. 한 명씩 확인하고.”',
-      charRole3: '행동 / 경로 탐색',
-      charQuote3: '“길은 있어. 내가 먼저 볼게.”',
-      recordCaption: '현장 기록 · 지하철 입구',
       docTitle: 'DEEP — 붕괴된 세상, 살아남기 위한 세 사람의 이야기.',
       metaDescription: '바이러스로 붕괴한 세상에서 살아남기 위한 세 사람의 이야기. 서바이벌 호러 게임 DEEP의 세계관과 주요 인물, 다운로드 소식을 전합니다.',
       skipLink: '본문으로 건너뛰기',
       navLabel: '주요 메뉴',
       navWorld: '세계관',
       navCharacters: '인물',
-      navStory: '이야기 기록실',
       navDownload: '게임 다운로드',
       langLabel: '언어 선택',
       menuLabel: '메뉴',
@@ -48,32 +39,23 @@
       worldEmphasis: '살아남는 것',
       charactersTitle: '주요 인물',
       charName1: '정은율',
-      charDesc1: '주변의 작은 변화부터 살피며 위험을 먼저 알아차리려 한다.',
+      charDesc1: '바이러스 사태 속에서 살아남기 위해 움직이는 세 명의 주요 생존자 중 한 명.',
       charName2: '윤지원',
-      charDesc2: '흩어진 의견을 모으고 동료들이 서로를 놓치지 않게 돕는다.',
+      charDesc2: '정은율, 손준영과 함께 생존을 위한 여정을 이어가는 주요 인물.',
       charName3: '손준영',
-      charDesc3: '망설임이 길어질 때 앞장서서 다음 길을 찾는다.',
+      charDesc3: '정은율, 윤지원과 함께 바이러스로 붕괴한 세계를 헤쳐 나가는 주요 인물.',
       downloadTitle: '게임 다운로드',
       downloadNote: 'Windows용 빌드는 현재 준비 중입니다. 빌드가 공개되면 이 페이지에서 안내합니다.',
       downloadBadge: '빌드 준비 중',
       footerTagline: '세상은 무너졌다. 이제 살아남아야 한다.'
     },
     en: {
-      backHome: "Back to home",
-      charRole1: 'Observation / Assessment',
-      charQuote1: '“Wait. That was different a moment ago.”',
-      charRole2: 'Cooperation / Coordination',
-      charQuote2: '“Let’s stay together. Check on everyone first.”',
-      charRole3: 'Action / Route finding',
-      charQuote3: '“There’s a way through. I’ll look first.”',
-      recordCaption: 'Field record · Subway entrance',
       docTitle: 'DEEP — Three people fight to survive in a collapsed world.',
       metaDescription: 'Three people fight to survive in a world shattered by a virus. Explore the world, the survivors, and download news for DEEP, a survival horror game.',
       skipLink: 'Skip to content',
       navLabel: 'Main menu',
       navWorld: 'World',
       navCharacters: 'Characters',
-      navStory: 'Story archive',
       navDownload: 'Download',
       langLabel: 'Select language',
       menuLabel: 'Menu',
@@ -88,11 +70,11 @@
       worldEmphasis: 'Survival',
       charactersTitle: 'Characters',
       charName1: 'Eun-yul Jeong',
-      charDesc1: 'Watches for small changes and tries to spot danger early.',
+      charDesc1: 'One of the three main survivors fighting to stay alive through the viral outbreak.',
       charName2: 'Ji-won Yoon',
-      charDesc2: 'Brings different opinions together and keeps the group connected.',
+      charDesc2: 'A key figure who carries on the journey of survival alongside Eun-yul Jeong and Jun-young Son.',
       charName3: 'Jun-young Son',
-      charDesc3: 'When hesitation sets in, takes the lead in finding a way forward.',
+      charDesc3: 'A key figure who navigates the world shattered by the virus alongside Eun-yul Jeong and Ji-won Yoon.',
       downloadTitle: 'Download',
       downloadNote: 'The Windows build is in preparation. Once it is released, it will be announced on this page.',
       downloadBadge: 'In preparation',
@@ -101,13 +83,6 @@
   };
 
   const root = document.documentElement;
-  if (root.classList.contains('initial-anchor')) {
-    window.addEventListener('load', () => {
-      const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
-      if (target) target.scrollIntoView({behavior:'instant'});
-      requestAnimationFrame(() => root.classList.remove('initial-anchor'));
-    }, {once:true});
-  }
 
   const header = document.getElementById('site-header');
   const nav = document.getElementById('site-nav');
@@ -115,7 +90,6 @@
   const langButtons = Array.from(document.querySelectorAll('.lang-btn'));
   const navLinks = Array.from(document.querySelectorAll('.nav-link'));
   const navSections = navLinks
-    .filter((link) => link.getAttribute('href')?.startsWith('#'))
     .map((link) => document.querySelector(link.getAttribute('href')))
     .filter(Boolean);
 
@@ -164,7 +138,7 @@
       }
     });
 
-    document.title = document.body.classList.contains("status-page") ? "DEEP — " + dict.downloadTitle : dict.docTitle;
+    document.title = dict.docTitle;
     setMeta('meta[name="description"]', dict.metaDescription);
     setMeta('meta[property="og:title"]', dict.docTitle);
     setMeta('meta[property="og:description"]', dict.metaDescription);
